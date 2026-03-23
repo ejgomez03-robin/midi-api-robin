@@ -1,0 +1,70 @@
+{
+  "files": [
+    {
+      "file": "1.mid",
+      "tempo": 120,
+      "chords": [
+        "A#m",
+        "F",
+        "C#",
+        "A#m"
+      ]
+    },
+    {
+      "file": "2.mid",
+      "tempo": 30,
+      "chords": [
+        "Bm",
+        "A",
+        "Em"
+      ]
+    },
+    {
+      "file": "MIDI Jaco.mid",
+      "tempo": 120,
+      "chords": [
+        "C",
+        "Dm",
+        "Em"
+      ]
+    },
+    {
+      "file": "MidiM$m_5_150Bpms.mid",
+      "tempo": 120,
+      "chords": [
+        "A#m",
+        "Fm",
+        "A#m",
+        "Fm"
+      ]
+    },
+    {
+      "file": "PIANO MIDI.mid",
+      "tempo": 120,
+      "chords": [
+        "Cm",
+        "C",
+        "Fm",
+        "D#"
+      ]
+    }
+  ],
+  "common_progressions": [
+    [
+      "A#m",
+      "F",
+      "C#",
+      "A#m"
+    ],
+    [
+      "Bm",
+      "A",
+      "Em"
+    ],
+    [
+      "C",
+      "Dm",
+      "Em"
+    ]
+  ]
+}

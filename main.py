@@ -10,19 +10,41 @@ class MidiRequest(BaseModel):
     chords: list
     tempo: int
 
+NOTE_MAP = {
+    "C": 60, "C#": 61, "Db": 61,
+    "D": 62, "D#": 63, "Eb": 63,
+    "E": 64,
+    "F": 65, "F#": 66, "Gb": 66,
+    "G": 67, "G#": 68, "Ab": 68,
+    "A": 69, "A#": 70, "Bb": 70,
+    "B": 71
+}
+
 def chord_to_notes(chord):
-    chord_map = {
-        "Am": [57, 60, 64],
-        "F": [53, 57, 60],
-        "C": [48, 52, 55],
-        "G": [55, 59, 62]
-    }
-    return chord_map.get(chord, [60, 64, 67])
+    # detectar raíz (soporta Ab, Bb, etc)
+    if len(chord) > 1 and chord[1] in ["#", "b"]:
+        root = chord[:2]
+        quality = chord[2:]
+    else:
+        root = chord[0]
+        quality = chord[1:]
+
+    root_note = NOTE_MAP.get(root, 60)
+
+    # detectar tipo de acorde
+    if "m" in quality and "maj" not in quality:
+        # menor
+        return [root_note, root_note + 3, root_note + 7]
+    else:
+        # mayor
+        return [root_note, root_note + 4, root_note + 7]
 
 @app.post("/generate-midi")
 def generate_midi(data: MidiRequest):
     midi = pretty_midi.PrettyMIDI()
-    instrument = pretty_midi.Instrument(program=0)
+    instrument = pretty_midi.Instrument(
+        program=pretty_midi.instrument_name_to_program("Acoustic Grand Piano")
+    )
 
     time = 0
     duration = 1
